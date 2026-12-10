@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="employee_transfer_action" model="ir.actions.act_window">
+    <field name="name">Employee Transfers</field>
+    <field name="res_model">employee.transfer</field>
+    <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="employee_transfer_view_list" model="ir.ui.view">
+        <field name="name">employee.transfer.view</field>
+        <field name="model">employee.transfer</field>
+        <field name="arch" type="xml">
+                <list>
+                    <field name="employee_id"/>
+                    <field name="transfer_date"/>
+                    <field name="current_company_id"/>
+                    <field name="destination_company_id"/>
+                </list>
+        </field>
+    </record>
+
+    <record id="employee_transfer_form" model="ir.ui.view">
+        <field name="name">employee_transfer_views</field>
+        <field name="model">employee.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="transfer_state" widget="statusbar"
+                               statusbar_visible="new,submitted,approved,refused"/>
+
+                    <button name="submit_request_button"
+                               type="object"
+                               string="Submit"
+                               class="btn-primary"
+                               invisible="transfer_state == 'submitted' or
+                                transfer_state == 'approved' or
+                                transfer_state == 'refused'"/>
+
+                    <button name="create_payment_button"
+                                class="btn-primary"
+                                type="object"
+                                string="Receive payment"
+                                 invisible="pending_amount &lt;=0 or
+                                 is_employee_paid or
+                                 transfer_state =='approved'
+                                 or transfer_state =='refused'"/>
+
+                     <button name="make_payment_button"
+                                class="btn-primary"
+                                type="object"
+                                string="make payment"
+                                 invisible="balance_amount &lt;=0 or
+                                 is_company_paid or
+                                 transfer_state =='approved'
+                                 or transfer_state =='refused'"/>
+
+                    <button name="approve_request_button"
+                               type="object"
+                               string="Approve"
+                               class="btn-primary"
+                               invisible="transfer_state == 'new'or
+                               transfer_state == 'approved' or
+                               transfer_state == 'refused'"
+                               groups="hr.group_hr_manager"/>
+
+                    <button name="refuse_request_button"
+                               type="object"
+                               string="Refuse"
+                               class="btn-primary"
+                               invisible="transfer_state == 'new' or
+                               transfer_state == 'refused' or
+                               transfer_state == 'approved'"
+                               groups="hr.group_hr_manager"/>
+                </header>
+               <sheet>
+                   <widget name="web_ribbon" title="Transferred"
+                            bg_color="bg-success"
+                            invisible="is_transferred == False"/>
+                    <widget name="web_ribbon" title="Refused"
+                            bg_color="bg-danger"
+                            invisible="is_refused == False"/>
+                   <h1>
+                      <field name="sequence_number"/>
+                   </h1>
+                   <div class="oe_button_box" name="button_box">
+                    <button name="payment_history_button"
+                            class="oe_stat_button"
+                            type="object"
+                            string="payment history"
+                            icon="star"/>
+                    </div>
+                   <group>
+                       <group>
+                            <field name="is_employee_paid" invisible="1"/>
+                            <field name="is_company_paid" invisible="1"/>
+                            <field name="employee_id"/>
+                            <field name="current_company_id"/>
+                            <field name="destination_company_id"/>
+                       </group>
+                        <group>
+                        <field name="transfer_date"/>
+                        <field name="manager_id"/>
+                        <field name="pending_amount"/>
+                        <field name="balance_amount"/>
+                       </group>
+                   </group>
+                   <notebook>
+                       <page string="Reason">
+                           <group>
+                           <field name="transfer_reason"
+                                  widget="text"/>
+                           </group>
+                       </page>
+                   </notebook>
+               </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
