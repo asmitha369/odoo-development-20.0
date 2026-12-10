@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_sale_order_add_button" model="ir.ui.view">
+            <field name="name">sale.order.form.add.button</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//field[@name='order_line']/list" position="inside">
+                     <field name="order_state" column_invisible="1"/>
+                     <field name="is_line_invoicing"
+                            column_invisible="1"/>
+                     <field name="qty_to_invoice" column_invisible="1"/>
+                     <button string="create invoice" name="create_invoice_line_wise"
+                             type="object"
+                             class="btn-primary"
+                         invisible="order_state != 'sale' or qty_to_invoice &lt;= 0
+                                    or not is_line_invoicing "/>
+             </xpath>
+        </field>
+    </record>
+</odoo>
