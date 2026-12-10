@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="machine_transfer_action" model="ir.actions.act_window">
+        <field name="name">Machine Transfers</field>
+        <field name="res_model">machine.transfers</field>
+        <field name="view_mode">list,form,pivot,kanban</field>
+    </record>
+
+    <record id="machine_transfer_view_list" model="ir.ui.view">
+        <field name="name">machine.transfer.view</field>
+        <field name="model">machine.transfers</field>
+        <field name="arch" type="xml">
+                <list>
+                    <field name= "machine_id"/>
+                    <field name="serial_number"/>
+                     <field name="transfer_type"/>
+                     <field name="transfer_date"/>
+                </list>
+        </field>
+    </record>
+
+
+    <record id="machine_transfer_form" model="ir.ui.view">
+        <field name="name">machine_transfer_views</field>
+        <field name="model">machine.transfers</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="transfer_state" widget="statusbar"
+                               statusbar_visible="new,transferred,removed"/>
+
+                    <button name="transfer_button"
+                            type="object"
+                            invisible="transfer_state=='transferred'
+                             or transfer_state=='removed'">
+                            Transfer </button>
+
+<!--                    <button name="newbutton"-->
+<!--                            type="object">newwww</button>-->
+
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Transferred"
+                            bg_color="bg-success"
+                            invisible="is_transferred == False"/>
+                    <widget name="web_ribbon" title="Removed"
+                            bg_color="bg-danger"
+                            invisible="is_removed == False"/>
+                    <group>
+                    <group>
+                        <field name="available_machine_ids" invisible="1"/>
+                        <field name="machine_id"
+                               readonly="transfer_state == 'transferred'
+                               or transfer_state == 'removed'"
+                               domain="[('id', 'in', available_machine_ids)]"/>
+
+                        <field name="serial_number"
+                               readonly="transfer_state == 'transferred'
+                               or transfer_state == 'removed'"/>
+
+                        <field name="transfer_type"
+                               readonly="transfer_state == 'transferred'
+                               or transfer_state == 'removed'"/>
+
+                        <field name="internal_notes" widget="html"/>
+                    </group>
+                    <group>
+                        <field name="transfer_date"
+                               readonly="transfer_state == 'transferred'
+                               or transfer_state == 'removed'"/>
+
+                        <field name="customer_id"
+                               readonly="transfer_state == 'transferred'"
+                               invisible="transfer_type == 'remove'"/>
+                        <field name="company_id"/>
+                    </group>
+                    </group>
+                    <notebook>
+                        <page>
+                            <field name="orderline1_ids" >
+                            <list editable="bottom">
+                                <field name="product1_id"/>
+                                <field name="customer1_id"/>
+                                <field name="invoice_id"/>
+                    </list>
+                </field>
+            </page>
+                    </notebook>
+              </sheet>
+            <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>
+
+

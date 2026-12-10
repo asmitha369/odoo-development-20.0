@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_machine_management_manager,access.machine.management.manager,machine.management,group_machine_manager,crud,"['|',('company_id','=', False),('company_id','in',company_ids)]"
+access_machine_management_techperson,access.machine.management.techperson,machine.management,group_machine_user,r,"['|',('company_id','=', False),('company_id','in',company_ids)]"
+access_machine_types_manager,access.machine.types.manager,machine.types,group_machine_manager,crud
+access_machine_transfers_manager,access.machine.transfers.manager,machine.transfers,group_machine_manager,crud,"['|',('company_id','=', False),('company_id','in',company_ids)]"
+access_machine_transfers_techperson,access.machine.transfers.techperson,machine.transfers,group_machine_user,r,"['|',('company_id','=', False),('company_id','in',company_ids)]"
+access_machine_order_line,access.machine.order.line,machine.order.line,base.group_user,crud
+access_machine_tag_manager,access.machine.tag.manager,machine.tag,group_machine_manager,crud
+access_transfer_orderline,access.transfer.orderline,transfer.order.line,base.group_user,crud
+access_machine_service_manager,access.machine.service.manager,machine.service,group_machine_manager,crud,"['|',('company_id','=', False),('company_id','in',company_ids)]"
+access_machine_service_techperson,access.machine.service.techperson,machine.service,group_machine_user,ru,"[('tech_person_ids','in',user.id),'|',('company_id','=',False),('company_id','in',company_ids)]"
+access_res_partner,access.res.partner,res.partner,base.group_user,crud,

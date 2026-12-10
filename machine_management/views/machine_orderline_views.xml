@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="machine_orderline_action" model="ir.actions.act_window">
+    <field name="name">Machines</field>
+    <field name="res_model">machine.order.line</field>
+    <field name="view_mode">list,form</field>
+    </record>
+
+
+<!--    <record id="machine_order_line_view_list" model="ir.ui.view">-->
+<!--        <field name="name">machine.order.line.view</field>-->
+<!--        <field name="model">machine.order.line</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--                <list>-->
+<!--                    <field name="unit"/>-->
+<!--                </list>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+
+
+
+</odoo>

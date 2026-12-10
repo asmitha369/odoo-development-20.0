@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem
+        id="machine_management_menu_root"
+        name="Machines Management"/>
+
+    <menuitem
+        id="machine_management_menu"
+        name="Machines"
+        parent="machine_management_menu_root"/>
+
+    <menuitem
+        id="machine_management_menu_machines"
+        name="Machines"
+        action="machine_management_action"
+        parent="machine_management_menu"/>
+
+    <menuitem
+        id="machine_type_menu"
+        name="Machine Types"
+        action="machine_type_action"
+        parent="machine_management_menu"/>
+    <menuitem
+        id="machine_transfers_menu_root"
+        name="Machine Transfers"
+        parent="machine_management_menu_root"/>
+
+    <menuitem
+        id="machine_transfers_menu"
+        name="Machine Transfers"
+        action="machine_transfer_action"
+        parent="machine_transfers_menu_root"/>
+
+    <menuitem
+        id="machine_tag_menu"
+        name="Machine Tags"
+        action="machine_tag_action"
+        parent="machine_management_menu"/>
+
+    <menuitem
+        id="machine_service_menu"
+        name="Machine services"
+        action="machine_service_action"
+        parent="machine_transfers_menu_root"/>
+
+    <menuitem
+        id="customer_menu_newnew"
+        name="Customers"
+        action="res_partner_action"
+        parent="machine_management_menu"/>
+
+</odoo>

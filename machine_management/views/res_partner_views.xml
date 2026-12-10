@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_partner_action" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form,pivot,kanban</field>
+    </record>
+
+
+    <record id="res_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Machines"
+                      name="machines_tab">
+                    <field name="machine_ids">
+<!--                           context="{'default_customer_id': id}">-->
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="serial_number"/>
+                            <field name="purchase_value"/>
+                            <field name="machine_type_id"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <header>
+                 <field name="res_state" widget="statusbar"
+                        statusbar_visible="level 1,level 2"
+                        options="{'clickable': '1'}"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

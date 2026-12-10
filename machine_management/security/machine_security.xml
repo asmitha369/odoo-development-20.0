@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <data>
+       <record model="ir.module.category" id="module_category_machine_management">
+           <field name="name">Machine</field>
+           <field name="sequence">5</field>
+       </record>
+       <record model="res.groups.privilege" id="res_groups_privilege_machine">
+           <field name="name">Machine Management</field>
+           <field name="category_id" ref="module_category_machine_management"/>
+       </record>
+
+       <record id="group_machine_user" model="res.groups">
+           <field name="name">Tech Person</field>
+           <field name="privilege_id" ref="res_groups_privilege_machine" />
+       </record>
+
+       <record id="group_machine_manager" model="res.groups">
+           <field name="name">Machine Manager</field>
+           <field name="privilege_id" ref="res_groups_privilege_machine" />
+       </record>
+   </data>
+</odoo>
